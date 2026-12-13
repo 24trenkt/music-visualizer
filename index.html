@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Visualizer</title>
+    <style>
+        body {
+          background-color: goldenrod;
+        }
+      </style>
+  </head>
+  <body>
+    <center>
+      <div>
+          <canvas id="lead" width="150" height="150" style="border: 3px solid crimson;"></canvas>
+          <canvas id="arp" width="150" height="150" style="border: 3px solid darkgreen;"></canvas>
+          <canvas id="drum" width="150" height="150" style="border: 3px solid blueviolet;"></canvas>
+          <canvas id="vox" width="150" height="150" style="border: 3px solid blue;"></canvas>
+      </div>
+      <div>
+        <canvas id="harp" width="150" height="150" style="border: 3px solid midnightblue;"></canvas>
+        <canvas id="chords" width="150" height="150" style="border: 3px solid mintcream;"></canvas>
+        <canvas id="bells" width="150" height="150" style="border: 3px solid teal;"></canvas>
+        <canvas id="trumpet" width="150" height="150" style="border: 3px solid maroon;"></canvas>
+    </div>
+      <div>
+        <button id="start" type="button">Play</button>
+      </center>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
