@@ -2,8 +2,10 @@
 import * as Tone from "tone";
 import {PulseCanvas, LevelCanvas, SpectrumCanvas} from './visuals.js';
 
-const base = import.meta.env.BASE_URL;   // matters later for GitHub Pages
+const base = import.meta.env.BASE_URL; // Get data starting at base url
 
+// For each song (and the spoken intro), establish the different parts, which stem they are associated to,
+// and which canvas to animate them on. Then create the canvas objects.
 const songs = {
   clarity: {
     title: "Clarity",
@@ -88,19 +90,22 @@ const songs = {
   },
 }
 
+// Code for switching between songs:
 const startButton = document.getElementById("start");
 let current = null;
 let loadId = 0;
 
+// Change the label of each canvas to match the selected song
 function applyLabels(song) {
   for (const [id, text] of Object.entries(song.labels)) {
     document.getElementById(id + "-label").textContent = text;
   }
 }
 
+// Load a new song when chosen
 async function loadSong(song) {
-  const myLoad = ++loadId;            // detects a newer click during loading
-  unloadSong();
+  const myLoad = ++loadId;
+  unloadSong(); // unload the current song
   document.getElementById("title").textContent = song.title
   startButton.disabled = true;
   startButton.textContent = "Loading...";
@@ -109,7 +114,8 @@ async function loadSong(song) {
     const players = new Tone.Players(song.files);
     await Tone.loaded();
 
-    if (myLoad !== loadId) {          // user picked another song meanwhile
+    // if user picks a different song midway
+    if (myLoad !== loadId) {         
       players.dispose();
       return;
     }
@@ -120,6 +126,7 @@ async function loadSong(song) {
       players.player(name).sync().start(0);
     }
 
+    // current player state
     const state = {
       players,
       visuals,
@@ -129,12 +136,13 @@ async function loadSong(song) {
     current = state;
     applyLabels(song);
 
+    // draws the canvas on each frame
     function frame() {
       for (const v of visuals) {
         v.update();
         v.draw();
       }
-      state.rafId = requestAnimationFrame(frame);   // new id every frame
+      state.rafId = requestAnimationFrame(frame); 
     }
     frame();
 
@@ -146,6 +154,7 @@ async function loadSong(song) {
   }
 }
 
+// Stop the mix from being played, and halt each individual player + the associated animations
 function unloadSong() {
   if (!current) return;
   const t = Tone.getTransport();
@@ -157,6 +166,7 @@ function unloadSong() {
   current = null;
 }
 
+// Start the currently loaded song
 startButton.addEventListener("click", async () => {
   await Tone.start();
   Tone.getTransport().start();
@@ -166,4 +176,5 @@ for (const btn of document.querySelectorAll(".tab")) {
   btn.addEventListener("click", () => loadSong(songs[btn.dataset.song]));
 }
 
+// Load the intro to start
 loadSong(songs.intro);

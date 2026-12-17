@@ -1,6 +1,6 @@
-// import './style.css'
 import * as Tone from "tone";
 
+// Basic display canvas, that links to an HTML element with a player and intensity
 class VisCanvas {
   constructor(canvasId, color, player) {
     this.canvas = document.getElementById(canvasId);
@@ -16,6 +16,7 @@ class VisCanvas {
   
   update() {}
 
+  // Draw the canvas, by making a colored rectangle with size corresponding to intensity
   draw() {
     const size = this.canvas.width;
     this.ctx.fillStyle = "black";
@@ -32,12 +33,14 @@ class VisCanvas {
   dispose() {}
 }
 
+// A FFT based VisCanvas that fires pulses for sharp attack instruments (drums)
 export class PulseCanvas extends VisCanvas {
   constructor(canvasId, color, player, band, threshold = -30) {
     super(canvasId, color, player);
     this.band = band;
     this.threshold = threshold;
     this.fft = new Tone.FFT(1024);
+    // Smothing to make the animation of the square look less jittery
     this.fft.smoothing = 0.3;
     const nyquist = Tone.getContext().sampleRate / 2;
     this.lo = Math.round((band[0] / nyquist) * this.fft.size);
@@ -47,6 +50,7 @@ export class PulseCanvas extends VisCanvas {
     this.ready = true;
   }
 
+  // Live analysis with the FFT to get the volume per frequency range
   update() {
     const bins = this.fft.getValue();
     let peak = -Infinity;
@@ -66,9 +70,11 @@ export class PulseCanvas extends VisCanvas {
   }
 }
 
+// A simpler volume (dB) based VisCanvas for more drawn out parts
 export class LevelCanvas extends VisCanvas {
   constructor(canvasId, color, player, minDb = -50, maxDb = -10) {
     super(canvasId, color, player);
+    // simple dB meter
     this.meter = new Tone.Meter({ smoothing: 0.8 });
     player.connect(this.meter);
     this.minDb = minDb;
@@ -91,6 +97,7 @@ export class LevelCanvas extends VisCanvas {
   }
 }
 
+// a VisCanvas designed to show the frequency spectrum of the whole song using the FFT
 export class SpectrumCanvas extends VisCanvas {
   constructor(canvasId, color, player, bars = 32, minDb = -90, maxDb = -20) {
     super(canvasId, color, player);
@@ -110,6 +117,7 @@ export class SpectrumCanvas extends VisCanvas {
     }
   }
 
+  // For each frequency bin, find the energy level and update the intensity
   update() {
     const bins = this.fft.getValue();
     for (let i = 0; i < this.levels.length; i++) {
@@ -124,6 +132,7 @@ export class SpectrumCanvas extends VisCanvas {
     }
   }
 
+  // Draw a rectangle with height corresponding to intensity at each frequency bin.
   draw() {
     const w = this.canvas.width, h = this.canvas.height;
     this.ctx.fillStyle = "black";
@@ -142,6 +151,7 @@ export class SpectrumCanvas extends VisCanvas {
   }
 }
 
+// DEPRECATED: This was a class to show the waveform but I don't like how it looked
 // class WaveformCanvas extends VisCanvas {
 //   constructor(canvasId, color, player) {
 //     super(canvasId, color, player);
