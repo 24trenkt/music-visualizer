@@ -9,21 +9,63 @@
         body {
           background-color: goldenrod;
         }
+        figure {
+          margin-top: 0;
+          margin-bottom: 16px; /* Adjust or set to 0 for no gap */
+        }
       </style>
   </head>
   <body>
+    <button class="tab" data-song="idiots">People Are Idiots</button>
+    <button class="tab" data-song="clarity">Clarity</button>
+    <h1 id = "title">Intro</h1>
     <center>
       <div>
-          <canvas id="lead" width="150" height="150" style="border: 3px solid crimson;"></canvas>
-          <canvas id="arp" width="150" height="150" style="border: 3px solid darkgreen;"></canvas>
-          <canvas id="drum" width="150" height="150" style="border: 3px solid blueviolet;"></canvas>
-          <canvas id="vox" width="150" height="150" style="border: 3px solid blue;"></canvas>
+          <figure style="display: inline-block; text-align: center;">
+            <canvas id="c1" width="150" height="150" style="border: 3px solid crimson;"></canvas>
+          <figcaption id="c1-label"></figcaption>
+          </figure>
+          <figure style="display: inline-block; text-align: center;">
+            <canvas id="c2" width="150" height="150" style="border: 3px solid darkgreen;"></canvas>
+            <figcaption id="c2-label"></figcaption>
+          </figure>
+          <figure style="display: inline-block; text-align: center;">
+            <canvas id="c3" width="150" height="150" style="border: 3px solid blueviolet;"></canvas>
+            <figcaption id="c3-label"></figcaption>
+          </figure>
+          <figure style="display: inline-block; text-align: center;">
+            <canvas id="c4" width="150" height="150" style="border: 3px solid blue;"></canvas>
+            <figcaption id="c4-label"></figcaption>
+          </figure>
       </div>
+
       <div>
-        <canvas id="harp" width="150" height="150" style="border: 3px solid midnightblue;"></canvas>
-        <canvas id="chords" width="150" height="150" style="border: 3px solid mintcream;"></canvas>
-        <canvas id="bells" width="150" height="150" style="border: 3px solid teal;"></canvas>
-        <canvas id="trumpet" width="150" height="150" style="border: 3px solid maroon;"></canvas>
+        <figure style="display: inline-block; text-align: center;">
+          <canvas id="c5" width="150" height="150" style="border: 3px solid midnightblue;"></canvas>
+          <figcaption id="c5-label"></figcaption>
+        </figure>
+        <figure style="display: inline-block; text-align: center;">
+          <canvas id="c6" width="150" height="150" style="border: 3px solid mintcream;"></canvas>
+          <figcaption id="c6-label"></figcaption>
+        </figure>
+        <figure style="display: inline-block; text-align: center;">
+          <canvas id="c7" width="150" height="150" style="border: 3px solid teal;"></canvas>
+          <figcaption id="c7-label"></figcaption>
+        </figure>
+        <figure style="display: inline-block; text-align: center;">
+          <canvas id="c8" width="150" height="150" style="border: 3px solid maroon;"></canvas>
+          <figcaption id="c8-label"></figcaption>
+        </figure>
+    </div>
+    <div>
+      <figure style="display: inline-block; text-align: center;">
+        <canvas id="spectrum" width="450" height="150" style="border: 3px solid gold;"></canvas>
+        <figcaption>Frequency Spectrum of Full Mix</figcaption>
+      </figure>
+      <!-- <figure style="display: inline-block; text-align: center;">
+        <canvas id="waveform" width="450" height="150" style="border: 3px solid gold;"></canvas>
+        <figcaption>Waveform of Full Mix</figcaption>
+      </figure> -->
     </div>
       <div>
         <button id="start" type="button">Play</button>
